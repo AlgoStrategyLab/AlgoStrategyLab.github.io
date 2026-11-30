@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Same Momentum Rule Returned 60% or 28% a Year. The Only Difference Was Who Wrote the List of Stocks.</title>
+<meta name="description" content="A top-2 momentum rule backtested on two universes, 2011-2026: a list of high-beta stocks chosen in 2026 returns 60.5% a year, the same rule on a list rebuilt each January from point-in-time S&amp;P 500 membership returns 28.1%, and its Sharpe lands below the index.">
+<meta name="author" content="Abhinav Taduka">
+<link rel="canonical" href="https://algostrategylab.github.io/momentum-universe/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Same Momentum Rule Returned 60% or 28% a Year. The Only Difference Was Who Wrote the List of Stocks.">
+<meta property="og:description" content="A top-2 momentum rule backtested on two universes, 2011-2026: a list of high-beta stocks chosen in 2026 returns 60.5% a year, the same rule on a list rebuilt each January from point-in-time S&amp;P 500 membership returns 28.1%, and its Sharpe lands below the index.">
+<meta property="og:image" content="https://algostrategylab.github.io/assets/charts/mu_c1_equity.png">
+<meta property="og:url" content="https://algostrategylab.github.io/momentum-universe/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Strategy Lab" href="https://algostrategylab.github.io/feed.xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Strategy Lab</a>
+  <nav><a href="../">All strategies</a><a href="../glossary/">Glossary</a><a href="https://github.com/AlgoStrategyLab/strategy-lab">GitHub</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+
+<div class="wrap">
+<article>
+<h1>The Same Momentum Rule Returned 60% or 28% a Year. The Only Difference Was Who Wrote the List of Stocks.</h1>
+<p class="deck">A two-stock momentum rule tested twice — once on 38 high-beta names picked in 2026, once on a list rebuilt every January from what was knowable then. In 2011 the two lists had nothing in common.</p>
+<p class="byline">Abhinav Taduka &middot; 29 November 2026 &middot; Strategy Lab #7</p>
+<p>This one started with a result I liked far too much. I ran a sweep: rank a list of high-beta stocks by cumulative return, hold the best few, rebalance every so often. Try every lookback from a few weeks to a year, every count from one stock to ten, every rebalance frequency from daily to monthly. One cell came out on top: <strong>128 days, top 2, weekly</strong>. Over fifteen years it returned around 70% a year against the index's 13%.</p>
+<p>That is the kind of number that should make you suspicious of yourself, so I spent a week trying to break it.</p>
+<p>It broke, and not where I expected. The rule is fine. The problem is the list.</p>
+<p><strong>The same rule, the same dates, the same costs, returns 60.5% a year on a list of 38 high-beta stocks written in 2026, and 28.1% a year on a list rebuilt each January from what was knowable at the time. One dollar becomes $1,827 or $51.</strong></p>
+<p><strong>In January 2011 the two lists had 0 names in common. Not few. Zero.</strong></p>
+<p><strong>And once the hindsight is removed, the strategy's <a class="gl" href="../glossary/#sharpe">Sharpe ratio</a> is 0.802 against the index's 0.836 — it stops beating the market on any risk-adjusted measure, while still returning twice as much in raw terms at two and a half times the volatility.</strong></p>
+<p class="note"><strong>New to systematic trading?</strong> Terms like <a href="../glossary/#cagr">CAGR</a>, <a href="../glossary/#sharpe">Sharpe ratio</a>, <a href="../glossary/#beta">beta</a>, <a href="../glossary/#drawdown">drawdown</a> and <a href="../glossary/#turnover">turnover</a> are explained in plain language in the <a href="../glossary/">glossary</a> — no prior knowledge assumed. Dotted underlines link straight to the relevant entry.</p>
+<h2>The rule, and the two lists</h2>
+<figure><img src="../assets/tables/mu_t_setup.png" alt="How the two universes were tested"></figure>
+
+<p>The rule does not change between the two tests. Every Friday, take each stock in the universe, compute its return over the last 128 trading days, hold the best two in equal weight, fill at the next close. No trend filter, no cash leg, no stop. It is the simplest cross-sectional momentum rule there is, and the point of the article is that none of what follows is about the rule.</p>
+<p><strong>Universe A</strong> is the list as it exists today: 38 high-beta US names — NVDA, AMD, TSLA, PLTR, SMCI, COIN, ARM, ENPH, MRNA and so on. It was written in 2026, by someone who wanted "high beta" and reached for the names that come to mind when you say that in 2026.</p>
+<p><strong>Universe B</strong> is built by rule, every January, from information available on that date. Take the S&amp;P 500 as it actually stood — the real membership for that year, including the companies that were later acquired or went bankrupt — measure each member's <a class="gl" href="../glossary/#beta">beta</a> against the index over the previous two years, and keep the 38 highest. Then run the identical momentum rule inside that list for the next twelve months, and rebuild in January.</p>
+<p>Universe B is what an investor with the same idea could have built at the time. Universe A is what the idea looks like after the answers are known.</p>
+<h2>The lists have almost nothing in common</h2>
+<figure><img src="../assets/charts/mu_c2_overlap.png" alt="Names shared between the January list and the 2026 list, with data coverage."></figure>
+
+<figure><img src="../assets/tables/mu_t_universe.png" alt="What a high-beta list actually looked like each January"></figure>
+
+<p>In January 2011, the highest-beta names in the S&amp;P 500 were <strong>banks and property</strong>: Bank of America, Citigroup, JPMorgan, Morgan Stanley, Wells Fargo, Fifth Third, KeyCorp, Huntington, Lincoln National, MetLife, Prudential, Simon Property, Vornado, Boston Properties, Host Hotels. Two years after the financial crisis, those were the shares that moved three times as much as the index, because they were the ones that had nearly died.</p>
+<p>Not one of them is on the 2026 list. The overlap is 0 out of 38.</p>
+<p>It stays near zero for years. Four names in 2013. Five in 2016. Seven in 2021 — and that January the high-beta list was energy and cruise lines coming off the COVID floor: APA, Devon, Occidental, Halliburton, Marathon, Carnival, Norwegian, United Airlines. The semiconductor names only take over at the end: 25 of 38 by 2026.</p>
+<p>That is the whole mechanism, and it is worth stating plainly. <strong>"High beta" is not a stable category of company. It is a description of whatever has recently been wrecked or recently gone vertical.</strong> A list of high-beta stocks written today is a list of what has already happened. Backtesting on it does not test a strategy; it tests your memory.</p>
+<h2>What that is worth</h2>
+<figure><img src="../assets/tables/mu_t_headline.png" alt="The same rule on both universes, January 2011 to November 2026"></figure>
+
+<figure><img src="../assets/charts/mu_c1_equity.png" alt="Fifteen years, log scale, with drawdowns underneath."></figure>
+
+<p>32.4% a year of compound return, which over the window is the difference between $1,827 and $51 per dollar.</p>
+<p>Look at when the gap appears. Until about 2017 the hindsight version is <em>behind</em> — it spends 2011 to 2013 underwater while the honest version tracks or beats the index. That is exactly what a hindsight-chosen list should do: NVDA, SMCI, PLTR and ENPH were not winners in 2012, they were ordinary or not yet listed. The advantage only arrives when the calendar reaches the period the list was chosen from.</p>
+<figure><img src="../assets/charts/mu_c6_yearly.png" alt="Year by year."></figure>
+
+<figure><img src="../assets/tables/mu_t_yearly.png" alt="Year by year"></figure>
+
+<p>The honest version is not a bad strategy. 28.1% a year against the index's 13.7% is a real excess return and it beat the index in most years. But it does it at 42% volatility, a worst <a class="gl" href="../glossary/#max-drawdown">drawdown</a> of −53.1%, and a <a class="gl" href="../glossary/#beta">beta</a> of 1.50. Divide the return by the risk and you get 0.802 against the index's 0.836.</p>
+<p>That is the honest summary: <strong>holding two high-beta stocks at a time gets you about one and a half times the index's risk and about one and a half times its return.</strong> You can get the same thing with leverage and a lot less work.</p>
+<figure><img src="../assets/tables/mu_t_held.png" alt="What the rule actually owned, most weeks first"></figure>
+
+<p>The concentration tells the same story from another angle. On the 2026 list, the rule held 38 different stocks across fifteen years, with ENPH, SMCI, TSLA and NVDA dominating. On the rebuilt list it held 107 — nearly three times as many — because the universe kept changing underneath it. A backtest that keeps returning to the same handful of names across fifteen years is telling you something about the list, not the rule.</p>
+<h2>The sweep was measuring the list, not the parameters</h2>
+<p>Here is the part I did not anticipate. The original sweep concluded that 128 days, top 2, weekly was the best setting. So I ran the whole grid — eleven lookbacks, five position counts, three rebalance frequencies, 165 settings — on both universes.</p>
+<figure><img src="../assets/charts/mu_c3_grid.png" alt="Every setting tested, on both universes."></figure>
+
+<figure><img src="../assets/tables/mu_t_grid.png" alt="Every lookback × count × rebalance frequency, on both universes"></figure>
+
+<p>On the 2026 list, <strong>93% of all 165 settings beat the S&amp;P on Sharpe</strong> and 99% beat it on return. The median setting has a Sharpe of 1.207. When almost every cell in your grid wins, the grid is not telling you which setting is good — it is telling you that the universe wins regardless, and the search is measuring noise on top of a foregone conclusion.</p>
+<p>Proof of that: the setting the sweep picked, 128 days / top 2 / weekly, has a Sharpe of 1.142 — <strong>below the grid's median of 1.207</strong>. The best cell was 189d, top 3, monthly, at 1.445. The original sweep optimised on total return over a slightly different window and landed on a below-median cell by the risk-adjusted measure. That is not a criticism of the sweep; it is what happens when you rank 165 noisy numbers.</p>
+<p>On the rebuilt list the picture is completely different. <strong>50% of settings beat the index on Sharpe — a coin flip.</strong> The median Sharpe across all 165 is 0.836, which is the index's 0.836 to three decimal places. The typical way of running this strategy is exactly as good as owning the index.</p>
+<p>And the best cell? 1.121, from 84d, top 2, monthly — 0.285 above the median. Picking the maximum of 165 correlated noisy estimates buys you roughly that much by construction. There is no evidence here that the best cell is better than the median cell at anything other than having been lucky.</p>
+<h2>Two trading days</h2>
+<p>The clearest single demonstration that the parameters are noise is to move one of them by almost nothing.</p>
+<figure><img src="../assets/charts/mu_c4_nudge.png" alt="Only the lookback changes."></figure>
+
+<figure><img src="../assets/tables/mu_t_nudge.png" alt="Nudging only the lookback, a few trading days at a time"></figure>
+
+<p>On the 2026 list: 126 days turns a dollar into $3,494. 127 days — one trading day later — turns it into $1,531. 128 days, the chosen setting, gives $1,827. 132 days gives $5,163.</p>
+<p>A 3.6× spread in final wealth across lookbacks from 124 to 132 days, with every other decision held fixed. No economic story distinguishes a 126-day lookback from a 127-day one. What distinguishes them is which two stocks happened to be ranked first on a few dozen particular Fridays.</p>
+<p>The rebuilt universe is calmer — $51 to $117 across the same range — but the lesson holds either way. <strong>If a one-day change in a parameter moves your result by more than your edge, you do not have an edge; you have a sample.</strong></p>
+<h2>Costs, and what is left</h2>
+<figure><img src="../assets/tables/mu_t_costs.png" alt="Both versions trade about 25 times their own value each year"></figure>
+
+<p>At 2514% annual turnover this is a high-friction strategy — you are replacing roughly half the portfolio most weeks. Frictionless, the rebuilt version returns 29.7%; at 5 bps 28.1%; at 25 bps 21.8%; at 50 bps 14.4%, which is roughly the index.</p>
+<p>Costs are not what breaks this one — a retail account trading liquid large caps is nearer 5 bps than 50. But it does mean the margin for error is thinner than the headline suggests, and that the strategy stops being interesting if you run it anywhere with real spreads.</p>
+<h2>What I'd take from this</h2>
+<p><strong>Choosing the universe is a strategy decision, and usually the largest one.</strong> The rule here is four lines of code and it contributed less to the result than the list of tickers it ranks. Every backtest on a hand-picked basket is really a backtest of the picker's memory, and the more concentrated the portfolio, the more completely the list determines the answer. At two positions out of 38, the list is almost the whole thing.</p>
+<p><strong>The test is cheap.</strong> Rebuilding the universe from a rule and a point-in-time membership list took an afternoon. Any hand-picked basket can be checked this way, and the check costs far less than finding out with money.</p>
+<p><strong>A grid where everything wins is not a result.</strong> The useful diagnostic was not which cell came first. It was that 93% of cells beat the index on one universe and 50% on the other. The first number says the search is pointless; the second says the strategy is ordinary. Neither is visible if you only look at the winner.</p>
+<p><strong>And the strategy that survives is worth having an opinion about.</strong> 28.1% a year is not nothing, and most years it beat the index. But it is a 1.50-beta, 42%-volatility, −53.1%-drawdown way of getting there, with a Sharpe below the index's. Whether that is a strategy or just leverage with extra steps is a judgement call, and it is a much narrower claim than the one I started with.</p>
+<h2>Caveats worth stating plainly</h2>
+<p><strong>My control universe is itself biased, in the direction that flatters it.</strong> Yahoo no longer serves prices for many companies that were acquired, renamed or went bankrupt. Coverage of the January roster runs from 72% in 2011 to 99% in 2026. The names I cannot price are disproportionately the ones that disappeared, so the rebuilt universe is drawn from survivors and the 28.1% is an <em>overestimate</em> of what was really available. That strengthens the article's conclusion rather than weakening it, but it means the honest number should be read as a ceiling.</p>
+<p><strong>Beta is one way to define "high beta" and not the only one.</strong> I rank on trailing two-year beta against the index. Ranking on volatility, on idiosyncratic volatility, or on a shorter window would give different lists and somewhat different results. What would not change is that the list is rebuilt from the past rather than from memory.</p>
+<p><strong>The S&amp;P 500 is itself a selected universe.</strong> Index membership is decided by a committee using criteria including profitability and liquidity, so even the rebuilt version inherits a mild quality tilt. A genuinely neutral test would start from all listed US equities above a liquidity threshold.</p>
+<p><strong>One window, one market.</strong> 2011 to 2026 contains one long bull market, one pandemic crash and one rate shock. A two-stock momentum rule is concentrated enough that a different fifteen years could easily produce a different answer, in either direction.</p>
+<p><strong>And the original finding was not wrong about its own numbers.</strong> The sweep was run correctly, the code has no look-ahead inside the backtest, and a stock is never traded before it listed. Everything here follows from one decision made before any code was written: which 38 stocks to put in the file.</p>
+<h2>The code</h2>
+<p>Same open-source harness as the rest of the series, plus a fortnightly rebalance option in the engine for the frequency grid. The point-in-time S&amp;P 500 membership comes from a public historical-constituents dataset; the universe builder and every output file are in the repo, so the two backtests can be re-run against each other.</p>
+<pre><code>pip install -r requirements.txt
+python strategies/momentum-universe/run.py
+python strategies/momentum-universe/make_charts.py</code></pre>
+<p><strong>Code:</strong> <a href="https://github.com/AlgoStrategyLab/strategy-lab/tree/main/strategies/momentum-universe">strategy-lab/strategies/momentum-universe</a> &mdash; this strategy, with every output file committed. <strong>Engine:</strong> <a href="https://github.com/AlgoStrategyLab/strategy-lab">AlgoStrategyLab/strategy-lab</a> &mdash; the shared harness, MIT licensed.</p>
+<p><strong>Next up:</strong> risk parity — splitting money between assets by how much each one moves, rather than by a rule about which one to own. It was meant to be this week's, and this jumped the queue.</p>
+<hr>
+<p class="note"><strong>References.</strong> Brown, S., Goetzmann, W., Ibbotson, R. &amp; Ross, S. (1992), "Survivorship Bias in Performance Studies", <em>Review of Financial Studies</em> 5(4). Bailey, D., Borwein, J., López de Prado, M. &amp; Zhu, Q. (2014), "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance", <em>Notices of the AMS</em> 61(5) — on what the best cell of a grid is worth. Harvey, C., Liu, Y. &amp; Zhu, H. (2016), "…and the Cross-Section of Expected Returns", <em>Review of Financial Studies</em> 29(1). Jegadeesh, N. &amp; Titman, S. (1993), "Returns to Buying Winners and Selling Losers", <em>Journal of Finance</em> 48(1). Data: Yahoo Finance adjusted closes, retrieved 29 November 2026; historical S&amp;P 500 membership from the public fja05680/sp500 dataset.</p>
+<p class="note">This is research and education, not investment advice. Backtests benefit from hindsight in instrument choice and start date, and past performance does not predict future results.</p>
+</article>
+</div>
+
+<footer class="site"><div class="wrap">
+Strategy Lab &middot; <a href="https://github.com/AlgoStrategyLab/strategy-lab">github.com/AlgoStrategyLab</a> &middot; <a href="../feed.xml">RSS</a>
+</div></footer>
+</body>
+</html>

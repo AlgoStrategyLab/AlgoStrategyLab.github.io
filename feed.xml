@@ -5,6 +5,13 @@
 <description>Systematic trading strategies, backtested properly.</description>
 <language>en</language>
 <item>
+<title>The Same Momentum Rule Returned 60% or 28% a Year. The Only Difference Was Who Wrote the List of Stocks.</title>
+<link>https://algostrategylab.github.io/momentum-universe/</link>
+<guid isPermaLink="true">https://algostrategylab.github.io/momentum-universe/</guid>
+<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+<description>A top-2 momentum rule backtested on two universes, 2011-2026: a list of high-beta stocks chosen in 2026 returns 60.5% a year, the same rule on a list rebuilt each January from point-in-time S&amp;P 500 membership returns 28.1%, and its Sharpe lands below the index.</description>
+</item>
+<item>
 <title>A Volatility Layer Improved Every Rule I Put It On. On Shuffled Dates It Was Worse Than Nothing.</title>
 <link>https://algostrategylab.github.io/volatility-targeting/</link>
 <guid isPermaLink="true">https://algostrategylab.github.io/volatility-targeting/</guid>
