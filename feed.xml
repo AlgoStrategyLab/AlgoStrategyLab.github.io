@@ -5,6 +5,13 @@
 <description>Systematic trading strategies, backtested properly.</description>
 <language>en</language>
 <item>
+<title>Risk Parity Beat the Index on Every Risk-Adjusted Measure for Thirty Years. Levered Up to Equity Risk, It Beat Nothing.</title>
+<link>https://algostrategylab.github.io/risk-parity/</link>
+<guid isPermaLink="true">https://algostrategylab.github.io/risk-parity/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+<description>Risk parity backtested across five asset classes, 1996-2026: a Sharpe of 0.992 against the S&amp;P 500&#x27;s 0.606, a weighting rule that beats all 120 permutations and all 300 random allocations, and a levered version that returns less than the index at a worse drawdown once a retail margin spread is charged.</description>
+</item>
+<item>
 <title>The Same Momentum Rule Returned 60% or 28% a Year. The Only Difference Was Who Wrote the List of Stocks.</title>
 <link>https://algostrategylab.github.io/momentum-universe/</link>
 <guid isPermaLink="true">https://algostrategylab.github.io/momentum-universe/</guid>

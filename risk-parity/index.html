@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Parity Beat the Index on Every Risk-Adjusted Measure for Thirty Years. Levered Up to Equity Risk, It Beat Nothing.</title>
+<meta name="description" content="Risk parity backtested across five asset classes, 1996-2026: a Sharpe of 0.992 against the S&amp;P 500&#x27;s 0.606, a weighting rule that beats all 120 permutations and all 300 random allocations, and a levered version that returns less than the index at a worse drawdown once a retail margin spread is charged.">
+<meta name="author" content="Abhinav Taduka">
+<link rel="canonical" href="https://algostrategylab.github.io/risk-parity/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Risk Parity Beat the Index on Every Risk-Adjusted Measure for Thirty Years. Levered Up to Equity Risk, It Beat Nothing.">
+<meta property="og:description" content="Risk parity backtested across five asset classes, 1996-2026: a Sharpe of 0.992 against the S&amp;P 500&#x27;s 0.606, a weighting rule that beats all 120 permutations and all 300 random allocations, and a levered version that returns less than the index at a worse drawdown once a retail margin spread is charged.">
+<meta property="og:image" content="https://algostrategylab.github.io/assets/charts/rp_c4_leverage.png">
+<meta property="og:url" content="https://algostrategylab.github.io/risk-parity/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Strategy Lab" href="https://algostrategylab.github.io/feed.xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Strategy Lab</a>
+  <nav><a href="../">All strategies</a><a href="../glossary/">Glossary</a><a href="https://github.com/AlgoStrategyLab/strategy-lab">GitHub</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+
+<div class="wrap">
+<article>
+<h1>Risk Parity Beat the Index on Every Risk-Adjusted Measure for Thirty Years. Levered Up to Equity Risk, It Beat Nothing.</h1>
+<p class="deck">Weighting five assets by one over their volatility produced a Sharpe of 0.992 against the S&amp;P's 0.606, and the rule survived a 120-way permutation test and 300 random allocations without losing to one of them. Reaching equity-like returns took 3.02x leverage, and at a retail margin spread that gave the whole advantage back.</p>
+<p class="byline">Abhinav Taduka &middot; 8 December 2026 &middot; Strategy Lab #8</p>
+<p>Risk parity is the one idea in this series with a serious institutional pedigree. The pitch is simple enough to fit in a sentence: instead of splitting money by capital — sixty here, forty there — split it by risk, so each asset contributes the same amount of movement to the portfolio. You end up holding a lot of bonds, which produces a very smooth, very low return. Then you borrow and hold more of the whole thing, until the smoothness is traded back for an equity-like return at an equity-like risk, and you finish with the same return as the stock market and a much better ratio along the way.</p>
+<p>Every step of that is testable. I tested all of them.</p>
+<p><strong>The weighting rule works. Over thirty years and five asset classes it returned 6.25% a year at 6.3% volatility — a <a class="gl" href="../glossary/#sharpe">Sharpe ratio</a> of 0.992 against the S&amp;P 500's 0.606, with a worst <a class="gl" href="../glossary/#max-drawdown">drawdown</a> of −23.9% against the index's −55.2%.</strong></p>
+<p><strong>It is not an accident of the assets it happened to hold. Reassign the same five weight paths to the wrong assets and the true assignment ranks 1 out of all 120 ways of doing it. Rescale 300 random allocations to exactly the same volatility and it beats every one of them, on Sharpe and on return.</strong></p>
+<p><strong>And none of that is spendable. Reaching the index's volatility took 3.02× leverage, and at that leverage the book returned 9.82% a year against the index's 10.23%, at a Sharpe of 0.577 against 0.606, with a worst drawdown of −62.0% against −55.2%. Worse on all three. The entire advantage went to the lender.</strong></p>
+<p class="note"><strong>New to systematic trading?</strong> Terms like <a href="../glossary/#sharpe">Sharpe ratio</a>, <a href="../glossary/#drawdown">drawdown</a>, <a href="../glossary/#volatility-drag">volatility</a>, <a href="../glossary/#gross-exposure">gross exposure</a> and <a href="../glossary/#basis-point">basis points</a> are explained in plain language in the <a href="../glossary/">glossary</a> — no prior knowledge assumed. Dotted underlines link straight to the relevant entry.</p>
+<h2>The rule</h2>
+<figure><img src="../assets/tables/rp_t_setup.png" alt="How risk parity was tested"></figure>
+
+<p>On the last trading day of each month, measure each asset's volatility over the previous sixty trading days. Give each one a weight proportional to one over that number, normalise the five weights to sum to one, and fill at the next close. That is the whole strategy. It never forms a view on which asset will do well — there is no return forecast anywhere in it, which is the main reason people find it attractive.</p>
+<p>The universe is five Vanguard index funds with long, clean histories: US equity, international equity, US aggregate bonds, long Treasuries and REITs. The window runs from 1996-09-02 — the first date all five exist, plus three months for the volatility estimate — to 2026-11-06, which is 30.1 years.</p>
+<p>Unallocated capital earns 2.25%, the average three-month <a class="gl" href="../glossary/#tbill">T-bill</a> over the window. Borrowed capital pays that plus a 150 <a class="gl" href="../glossary/#basis-point">bps</a> margin spread. That last number turns out to decide the whole article, and I will come back to it.</p>
+<h2>What it actually holds</h2>
+<figure><img src="../assets/charts/rp_c2_weights.png" alt="Target weights on each rebalance date, 1996–2026."></figure>
+
+<figure><img src="../assets/tables/rp_t_weights.png" alt="Average weight and average share of portfolio risk, each rebalance date"></figure>
+
+<p>Bonds average 63% of the book and never fall below 39% of it. That is not a view about bonds; it is arithmetic. US aggregate bonds ran at 4.2% volatility against REITs' 19.4%, so one-over-volatility hands them roughly four and a half times the weight.</p>
+<p>Here is the first thing worth noticing, and it is not what the name of the strategy suggests. <strong>Inverse volatility does not equalise risk.</strong> It equalises <em>volatility</em>, which is a different quantity, because it ignores how the assets move together. Once you count correlations, REITs carry 23.7% of the portfolio's risk on 12.1% of its capital, while aggregate bonds carry 17.3% on 45.3%. On an average rebalance date the gap between the largest and smallest contribution is 11.8% of the portfolio's risk, against a target of zero.</p>
+<figure><img src="../assets/charts/rp_c8_rc.png" alt="Weight and share of risk, for both weighting rules."></figure>
+
+<p>The fix is well known: solve for the weights that make every asset's marginal contribution to portfolio variance identical, which requires the full covariance matrix. That is equal risk contribution, and it is what practitioners mean when they say risk parity. It does exactly what it claims — every sleeve lands on 20% of the risk by construction.</p>
+<p><strong>It is worth 0.012 of Sharpe.</strong> Estimating fifteen distinct covariance terms every month, rather than five volatilities, moved the result from 0.992 to 1.004. That is the entire return on the extra machinery, over thirty years. I have kept inverse volatility as the main book for the rest of the article because it is simpler and the difference is inside the noise.</p>
+<h2>Thirty years, unlevered</h2>
+<figure><img src="../assets/tables/rp_t_headline.png" alt="Risk parity against three alternatives"></figure>
+
+<figure><img src="../assets/charts/rp_c1_equity.png" alt="Log scale, with drawdowns underneath."></figure>
+
+<p>Read the unlevered column and it is a good portfolio. 6.25% a year, 6.3% volatility, a <a class="gl" href="../glossary/#beta">beta</a> to the index of 0.21, a worst drawdown of −23.9%, 67% of months positive. Against 60/40 it is 0.255 of Sharpe better; against equal weight, 0.289; against the index, 0.386.</p>
+<p>Read the CAGR column and it is a poor one. A dollar in the unlevered book became $6.2. A dollar in the S&amp;P became $18.8. At 6.25% a year it would take 48.4 years to reach the multiple the index reached in 30.1.</p>
+<figure><img src="../assets/charts/rp_c9_rolling_sharpe.png" alt="Trailing five-year Sharpe, both books."></figure>
+
+<p>The risk-adjusted advantage is not a trick of the full-period arithmetic either. On a trailing five-year window risk parity's Sharpe beat the index's in 74% of windows and <strong>was never negative in any of them</strong>, over a period containing the dot-com bust, the financial crisis, COVID and the 2022 rate shock. The index's five-year Sharpe was negative in 6% of windows, bottoming at −0.281.</p>
+<p>So the ratio is real and persistent, and the raw return is not competitive. That is precisely the gap leverage is supposed to close, and before getting to whether it does, the rule itself deserves two hard questions.</p>
+<h2>Is the weighting rule doing anything?</h2>
+<p>The suspicion to take seriously is that risk parity's Sharpe is not a property of the rule at all. It holds a lot of bonds; bonds had a high Sharpe over this window; a high-Sharpe portfolio follows. Any rule that happened to overweight bonds would look identical, and so would a lucky guess.</p>
+<p>Two controls, both borrowed in spirit from <a href="../volatility-targeting/">article #6</a>, where shuffling the dates destroyed a volatility overlay's entire advantage.</p>
+<figure><img src="../assets/charts/rp_c3_controls.png" alt="Both controls, against the strategy&#x27;s actual Sharpe."></figure>
+
+<figure><img src="../assets/tables/rp_t_controls.png" alt="Four ways of asking whether the weighting rule is doing anything"></figure>
+
+<p><strong>Control one: the right weights on the wrong assets.</strong> Take the five weight paths the rule produced — the exact time series of numbers, including every month it moved them — and assign them to the five sleeves in each of the 120 possible orders. The portfolio's exposure profile, its turnover, its average concentration, all identical. Only the pairing of weight to asset changes.</p>
+<p>The median permutation has a Sharpe of 0.672. The worst has 0.515. <strong>The true assignment is the single best of all 120, at 0.992</strong> — 0.320 above the median. Pairing the weights with the wrong assets costs about a third of a Sharpe point on a typical reassignment, which is what you would expect if the rule is locating low-volatility assets rather than stumbling onto them.</p>
+<p><strong>Control two: random allocations at the same risk.</strong> Draw 300 random fixed allocations across the five sleeves, rebalance each back to its own weights monthly, then scale each one up or down so that its realised volatility over the full period exactly equals risk parity's 6.3%. That scaling uses information the allocation could not have had at the time, so it is a deliberately harsh test: the controls get hindsight and the strategy does not.</p>
+<p>The best of the 300 draws managed a Sharpe of 0.962 and a return of 6.05%. Risk parity returned 6.25% at a Sharpe of 0.992. <strong>It beats all 300 on both.</strong> Since every draw was forced to the same volatility, the only thing left to explain the gap is that the weights move: the rule cuts exposure to an asset while that asset is turbulent, and no fixed allocation can.</p>
+<p>Both controls pass, decisively. The weighting rule has content. Which makes what follows more interesting, not less.</p>
+<h2>You cannot spend a Sharpe ratio</h2>
+<figure><img src="../assets/charts/rp_c4_leverage.png" alt="CAGR and worst drawdown against gross exposure."></figure>
+
+<figure><img src="../assets/tables/rp_t_leverage.png" alt="Levering the book up, at a 150 bps retail margin spread"></figure>
+
+<p>Risk parity's own literature is explicit that the unlevered book is not the product. The product is the levered one. So: how much leverage does it take to reach the index's volatility, and what does the book look like there?</p>
+<p><strong>3.02× — about two dollars borrowed for every dollar of equity, carried 99.7% of the time.</strong> At that exposure the portfolio returned 9.82% a year against the index's 10.23%, with a Sharpe of 0.577 against 0.606 and a worst drawdown of −62.0% against −55.2%. It is worse than the index on return, worse on risk-adjusted return, and worse on the worst loss. Its single worst calendar year was −53.8%.</p>
+<p>Look at the shape of the frontier rather than any one point on it. Each extra turn of leverage adds less return — the margin spread is charged on a linearly growing balance while the return it buys is eroded by <a class="gl" href="../glossary/#volatility-drag">volatility drag</a> — and adds drawdown roughly linearly. Risk parity's CAGR does not cross the index's until about 3.5×.</p>
+<p>And there is a hard wall just past where the strategy is supposed to live. A margin account must keep equity above 25% of market value or the position is sold. At 3.02× the account's equity starts each month at 33.1% of market value, which leaves very little room. <strong>On 2020-03-18 it fell to 23.7% — below the requirement.</strong> The backtest cheerfully rides through; a real account is liquidated at the bottom and the recovery drawn on the chart never happens to it. At 3.5×, the first leverage that beats the index, the breach count is 57 days. At 4.0× it is 3,684.</p>
+<p>So the honest reading of the frontier is narrower than the chart suggests: the leverage at which risk parity beats the index is the leverage at which the position would not have survived to collect.</p>
+<h2>The argument is entirely about financing</h2>
+<figure><img src="../assets/tables/rp_t_margin.png" alt="The same book, financed at different rates"></figure>
+
+<p>Here is the other side, and it is the reason serious people run this strategy anyway.</p>
+<p><strong>Charge nothing over the cash rate and the same 3.02× book returns 13.17% a year at a Sharpe of 0.732</strong> — 2.94% a year more than the index, at a better ratio. The retail spread costs 3.35% a year of compound return, or 3.04% of the account's value every year in interest. Everything the strategy earned over the index went to the broker and slightly more besides.</p>
+<p>That is not a rhetorical point. It is why risk parity is an institutional product implemented in futures rather than a retail one implemented in funds. A Treasury future embeds financing at close to the T-bill rate; a retail margin loan does not. The strategy is not wrong. <strong>It is priced out of reach of the account most readers of this article have</strong>, and the published backtests of it are almost always run at a financing rate that account cannot get.</p>
+<h2>Was it just the bond bull market?</h2>
+<p>The standard criticism of every risk parity backtest is that the window sits inside a forty-year bond bull market, the strategy is 63% bonds, and the result is therefore a levered bet on falling yields dressed up as portfolio theory.</p>
+<p>That criticism is testable, and it turns out to be about half right.</p>
+<figure><img src="../assets/charts/rp_c7_counterfactual.png" alt="Each sleeve keeps its volatility and loses its reward."></figure>
+
+<figure><img src="../assets/tables/rp_t_counterfactual.png" alt="Each sleeve keeps its volatility and loses its excess return over cash"></figure>
+
+<p>The test: rebuild a sleeve's price history so that it earns exactly the cash rate on average, with its own volatility, its own correlations and its own path shape left untouched. Every daily excess return over T-bills is reduced by the sleeve's own full-period average. The rule then allocates to it almost exactly as before — nothing about its risk has changed — but the reward for holding it is gone.</p>
+<p>Strip both bond sleeves and risk parity's return falls from 6.25% to 4.85%, and its Sharpe from 0.992 to 0.780. Strip both equity sleeves instead and the return falls to 4.38% at a Sharpe of 0.710.</p>
+<p><strong>Losing the equity premium hurt it more than losing the bond premium</strong>, on both measures, despite bonds carrying 63% of the capital against equities' 37%. And even with the entire bond premium removed, risk parity's Sharpe of 0.780 is still above 60/40's 0.737 and the index's 0.606.</p>
+<figure><img src="../assets/tables/rp_t_attribution.png" alt="Where the unlevered portfolio&#x27;s return came from"></figure>
+
+<p>The attribution agrees. Bonds supplied 28% and 16% of the cumulative return for 45% and 17% of the capital — rather less per dollar than the equity sleeves. So the bond bull market is in the number, and it is not the number.</p>
+<h2>What actually broke was the correlation</h2>
+<figure><img src="../assets/tables/rp_t_excess.png" alt="Annual return above T-bills, either side of the moment yields stopped falling"></figure>
+
+<p>Ten-year Treasury yields bottomed in August 2020. Split the sample there and the two halves barely look like the same asset class. Long Treasuries earned 6.37% a year over cash before that date and −9.54% after — a swing of 15.91%. Aggregate bonds went from 3.22% to −3.46%.</p>
+<p>But risk parity is not really a bet on bonds going up. It is a bet on bonds going up <em>when equities go down</em>, which is a correlation, and correlations move.</p>
+<figure><img src="../assets/charts/rp_c6_corr.png" alt="Rolling 250-day correlation between US equity and the two bond sleeves."></figure>
+
+<figure><img src="../assets/tables/rp_t_corr.png" alt="Daily return correlations, the assumption the whole portfolio rests on"></figure>
+
+<p>US equity and aggregate bonds correlated <strong>−0.242 before August 2020 and 0.142 after</strong> — a swing of 0.384 in the one number the strategy's diversification depends on. Equity and long Treasuries went from −0.336 to 0.060. On a rolling 250-day basis the equity/bond correlation was positive only 14% of the time in the first regime, and 70% of the time in the second.</p>
+<figure><img src="../assets/charts/rp_c5_regimes.png" alt="The same four books on either side of August 2020."></figure>
+
+<figure><img src="../assets/tables/rp_t_regimes.png" alt="The same books in the two interest-rate regimes"></figure>
+
+<p>The damage is exactly where you would expect. Unlevered, risk parity's Sharpe fell from 1.244 to 0.373 — still positive, still a functioning portfolio, just an ordinary one. <strong>Levered to 3.02×, it went from 13.22% a year to −2.06% a year</strong>, with a −62.0% drawdown, while the index returned 15.26% a year at a Sharpe of 0.939. Plain 60/40 — the allocation risk parity exists to improve on — returned 8.21% a year through the same stretch at a Sharpe of 0.807, its best showing of the two regimes.</p>
+<figure><img src="../assets/tables/rp_t_episodes.png" alt="Total return through each episode"></figure>
+
+<p>The episode table is the clearest version of the story. Through the dot-com bust risk parity returned <strong>11.4% while the index returned −47.4%</strong> — the diversification doing precisely what it promises. Through the 2022 bear it returned −22.8% against the index's −24.5% and 60/40's −20.5%. The most diversified book in the table was, in that episode, the worst of the three — because the thing it diversified across had stopped being two things.</p>
+<p>The levered version returned −59.2%.</p>
+<h2>Robustness</h2>
+<figure><img src="../assets/tables/rp_t_sweeps.png" alt="Every knob on the rule, moved one at a time"></figure>
+
+<p>The rule is not fragile, which is the one thing about it that is genuinely reassuring. Vary the volatility lookback from 20 to 250 days and the Sharpe runs from 0.901 to 0.993; turnover changes by a factor of six and the result barely notices. Rebalance weekly, fortnightly, monthly or quarterly and it moves from 0.992 to 0.947. Use an exponentially weighted volatility estimate instead of a simple one: 0.998 against 0.992.</p>
+<p>Capping any one asset's weight is the only knob that does anything. Cap any one sleeve at 25% and you get a higher return (7.05%) at a lower Sharpe (0.804); that is just a different point on the leverage frontier reached by a different route.</p>
+<figure><img src="../assets/tables/rp_t_costs.png" alt="Trading costs, at 84% annual turnover"></figure>
+
+<p>Costs are not the problem here. At 84% annual turnover, moving from frictionless to 50 bps costs the unlevered book 6.34% → 5.90%. The levered version trades 287% of its own value a year, because the same rebalances are being done on three times the position, and that costs more — but it is still a fraction of the 3.04% a year the financing takes.</p>
+<figure><img src="../assets/tables/rp_t_universes.png" alt="Sharpe / CAGR on three different universes, same rule"></figure>
+
+<p>The result holds on other universes. Three assets back to 1987 gives a Sharpe of 1.118; eight assets including TIPS, gold and commodities from 2006 gives 0.866. In both, risk parity beats equal weight and 60/40 on risk-adjusted terms and loses badly on raw return. Same shape, every time.</p>
+<figure><img src="../assets/tables/rp_t_yearly.png" alt="Year by year, unlevered"></figure>
+
+<h2>What I'd take from this</h2>
+<p><strong>A Sharpe ratio is not a return, and the conversion rate is set by someone else.</strong> This is the lesson I did not expect to be the main one. Risk parity's edge over the index is large, real and robust — 0.386 of Sharpe, surviving two controls that would have killed a spurious result. Converting that edge into money requires borrowing, and the price of borrowing is not a parameter of the strategy. It is a fact about your account. At 150 bps the edge is worth nothing; at zero it is worth 2.94% a year. Any backtest of a levered strategy that does not state its financing assumption is not reporting a result.</p>
+<p><strong>The constraint that kills a levered strategy is usually not the arithmetic.</strong> The 3.02× book's return was survivable on paper. Its margin requirement was not. A backtest that compounds through a −62.0% drawdown is describing an investor who was never sold out, never needed the money and never lost their nerve, and the gap between that investor and a real one is where most levered strategies actually fail.</p>
+<p><strong>Controls are cheap and they are the only thing that distinguishes a rule from a coincidence.</strong> The permutation test here cost 120 backtests and about a minute. It is the difference between "risk parity has a high Sharpe" and "risk parity's weighting rule has a high Sharpe", which are different claims, and only the second one is a strategy.</p>
+<p><strong>Diversification is a correlation, and correlations are not constants.</strong> The whole structure rests on one number being negative. It was, for twenty-four years, and that is long enough for an entire industry to be built on it. Then it was not, and the most diversified book in the comparison had its worst year. If you own a portfolio whose case depends on two things moving oppositely, that correlation deserves to be monitored as closely as the returns.</p>
+<p><strong>And the unlevered version is a perfectly good portfolio that almost nobody wants.</strong> 6.25% a year, never a negative five-year Sharpe in thirty years, a worst drawdown of −23.9%. The reason it is not a popular product is that $6.2 per dollar over 30.1 years is not a story anyone wants to tell, and the only cure for that is leverage, and leverage is where the whole thing comes apart.</p>
+<h2>Caveats worth stating plainly</h2>
+<p><strong>Mutual funds are a stand-in for the real implementation.</strong> Vanguard index funds have long clean histories, which is why I used them, but nobody runs a 3.02× risk parity book in mutual funds. The real version uses futures, which changes both the financing rate — favourably, as the margin table shows — and the mechanics of the margin requirement. The 25% maintenance test here is the Reg T rule for a margin account, not a futures account; futures margin is lower as a share of notional but is marked daily and is less forgiving, not more.</p>
+<p><strong>The expense ratios are already in the prices and they are not identical.</strong> Each fund's published returns are net of its own fee, which means the sleeves are not perfectly comparable and the whole book carries roughly index-fund-level costs on top of the explicit 10 bps.</p>
+<p><strong>August 2020 is a split I chose after seeing the data.</strong> Yields did bottom then, and it is the obvious place to cut, but it is still a date picked with hindsight and the regime numbers should be read as illustration rather than as an out-of-sample test. The rolling five-year Sharpe chart is the version of that question that does not involve me picking a date.</p>
+<p><strong>The random-allocation control is harsher than it looks in one direction and gentler in another.</strong> Each draw was rescaled using its own full-period volatility, which no investor could have known — that favours the controls. But all the draws are fixed allocations, and a smarter control would be a fixed allocation chosen by some other sensible rule rather than at random. Equal weight and 60/40 are in the table for exactly that reason, and risk parity beats both.</p>
+<p><strong>One window and one correlation regime that flipped once.</strong> Thirty years containing a single transition from negative to positive equity–bond correlation is not enough to say anything confident about how risk parity performs across correlation regimes generally. It is enough to say that the strategy's fate depends on which one you are in, which was not obvious from the full-period numbers.</p>
+<p><strong>The counterfactual removes a mean, not a mechanism.</strong> Reducing a sleeve's excess return to zero while keeping its volatility is a clean way to ask what the reward was worth, but a world in which bonds earned no term premium for thirty years is not a world in which everything else was unchanged. Read it as an accounting exercise, not as history.</p>
+<h2>The code</h2>
+<p>Same open-source harness as the rest of the series. The leverage cap and margin spread this article leans on were added for article #6; what is new here is a weighting rule that reads a covariance matrix, a replay strategy that applies stored weights to a modified return history, and a check on whether a levered book would have survived a 25% maintenance requirement.</p>
+<pre><code>pip install -r requirements.txt
+python strategies/risk-parity/run.py
+python strategies/risk-parity/make_charts.py</code></pre>
+<p><strong>Code:</strong> <a href="https://github.com/AlgoStrategyLab/strategy-lab/tree/main/strategies/risk-parity">strategy-lab/strategies/risk-parity</a> &mdash; this strategy, with every output file committed. <strong>Engine:</strong> <a href="https://github.com/AlgoStrategyLab/strategy-lab">AlgoStrategyLab/strategy-lab</a> &mdash; the shared harness, MIT licensed.</p>
+<p><strong>Next up:</strong> trend following on futures - the other half of the managed-futures pitch, and the one that is supposed to make money when both stocks and bonds are falling.</p>
+<hr>
+<p class="note"><strong>References.</strong> Qian, E. (2005), "Risk Parity Portfolios: Efficient Portfolios Through True Diversification" - the paper that named the idea. Maillard, S., Roncalli, T. &amp; Teiletche, J. (2010), "The Properties of Equally Weighted Risk Contribution Portfolios", <em>Journal of Portfolio Management</em> 36(4). Griveau-Billion, T., Richard, J.-C. &amp; Roncalli, T. (2013), "A Fast Algorithm for Computing High-Dimensional Risk Parity Portfolios" - the coordinate-descent solver used here. Asness, C., Frazzini, A. &amp; Pedersen, L. (2012), "Leverage Aversion and Risk Parity", <em>Financial Analysts Journal</em> 68(1) - the case for the strategy. Anderson, R., Bianchi, S. &amp; Goldberg, L. (2012), "Will My Risk Parity Strategy Outperform?", <em>Financial Analysts Journal</em> 68(6) - the case against, on financing costs. DeMiguel, V., Garlappi, L. &amp; Uppal, R. (2009), "Optimal Versus Naive Diversification", <em>Review of Financial Studies</em> 22(5). Data: Yahoo Finance adjusted closes, retrieved 8 December 2026.</p>
+<p class="note">This is research and education, not investment advice. Backtests benefit from hindsight in instrument choice and start date, and past performance does not predict future results.</p>
+</article>
+</div>
+
+<footer class="site"><div class="wrap">
+Strategy Lab &middot; <a href="https://github.com/AlgoStrategyLab/strategy-lab">github.com/AlgoStrategyLab</a> &middot; <a href="../feed.xml">RSS</a>
+</div></footer>
+</body>
+</html>
